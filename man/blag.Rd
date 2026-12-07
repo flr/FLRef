@@ -6,9 +6,6 @@
 \usage{
 blag(mvn, verbose = TRUE)
 }
-\arguments{
-\item{mvn}{}
-}
 \value{
 output list of quant posteriors and mle's
 }

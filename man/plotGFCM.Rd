@@ -55,10 +55,6 @@ plotGFCM(
 
 \item{ymax}{multiplier of ftgt for xlim}
 
-\item{ylab}{}
-
-\item{xlab}{}
-
 \item{rel}{illustrate relative to btgt and ftgt if TRUE}
 
 \item{expand}{= TRUE graphic param}

@@ -27,8 +27,6 @@ computeFbrps(
 
 \item{fmax}{maximum Flim = minfmax*Fbrp)}
 
-\item{verbose}{}
-
 \item{proxies}{choice of Fmsy proxies
 \itemize{
   \item "all"  both sprx and bx 

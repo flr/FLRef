@@ -8,8 +8,6 @@ pgquant(object, pg)
 }
 \arguments{
 \item{object}{FLQuant}
-
-\item{pg}{}
 }
 \value{
 FLQuant

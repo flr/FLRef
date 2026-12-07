@@ -38,8 +38,6 @@ fwdF4B(
 \item{ftune}{tuning limits for F search c(0.1,2)}
 
 \item{tol}{precision tolerance}
-
-\item{verbose}{}
 }
 \value{
 *FLStock*

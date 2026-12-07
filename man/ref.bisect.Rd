@@ -27,8 +27,6 @@ ref.bisect(
 
 \item{metrics}{FLQuant of FLStock to be defined}
 
-\item{statistic}{}
-
 \item{years}{years to be evaluated}
 
 \item{tune}{range for input x}

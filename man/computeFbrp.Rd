@@ -52,8 +52,6 @@ computeFbrp(
 
 \item{bthresh}{Bthresh (GFCM) interchangeable use with Bpa}
 
-\item{verbose}{}
-
 \item{fmax}{maximum Flim = max(Flim,fmax*Fbrp)}
 }
 \value{

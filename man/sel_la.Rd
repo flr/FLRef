@@ -19,6 +19,8 @@ sel_la(
   sd = NULL,
   sd_left = 0.3,
   sd_right = 0.6,
+  timing = 0.5,
+  cv = NULL,
   scale = TRUE
 )
 }
@@ -50,6 +52,19 @@ curves.}
 \item{sd_left, sd_right}{Standard deviations of the ascending and descending
 limbs of a double-normal curve.}
 
+\item{timing}{Within-year timing (fraction of a year) at which length-at-age
+is evaluated, \eqn{L(a + timing)}, i.e. von Bertalanffy with
+`t0 - timing`, the same convention as [build_gear()] and [gear_ialk()].
+Default `0.5` (mid-year), the mean length over a year of continuous
+fishing. Use `0` for selectivity at the start of the year.}
+
+\item{cv}{Optional coefficient of variation of length-at-age. When `NULL`
+or `0` (default), selectivity-at-age is evaluated at the mean
+length-at-age. When positive, it is integrated over a normal length
+distribution with mean \eqn{L(a + timing)} and SD `cv` times the mean,
+on the same length bins (open-ended first and last bins), as the
+ALK-integrated `sel_a` of [build_gear()].}
+
 \item{scale}{Logical; if `TRUE`, scale the length and age curves separately
 to a maximum of one.}
 }
@@ -60,13 +75,23 @@ A list with components `sel_len`, an `FLQuant` of
 }
 \description{
 Evaluates a logistic, normal, or double-normal selectivity curve on a
-length grid and maps the same curve to predicted length-at-age.
+length grid and maps the same curve to length-at-age at `age + timing`,
+optionally integrated over the length-at-age distribution.
 }
 \details{
 Length-dimension labels contain lower bin limits, while selectivity is
-evaluated at bin midpoints. The returned age curve is a point evaluation at
-predicted length-at-age. Use [build_gear()] when selectivity-at-age must be
-integrated over a length-at-age distribution.
+evaluated at bin midpoints. With `cv = NULL` the returned age curve is a
+point evaluation at length-at-age \eqn{L(a + timing)}; with `cv > 0` it is
+\eqn{s_a = \sum_l P(l \mid a)\, s(l)}, the form [build_gear()] uses.
+
+Versions up to 1.14 evaluated the age curve at \eqn{L(a - 0.5)}
+(`t0 + 0.5`), half a year before the start of the year and one year of
+growth behind the length-at-age of [build_gear()] (`t0 - timing`,
+`timing = 0.5`). An operating model that took fishing mortality at age
+from `sel_la()` and simulated length samples from [build_gear()] was then
+internally inconsistent: the sampled lengths implied selectivity shifted
+to larger sizes (about one year of growth) relative to the selectivity
+that generated the catch. The default `timing = 0.5` removes this.
 }
 \examples{
 \dontrun{

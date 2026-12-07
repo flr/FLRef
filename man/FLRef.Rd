@@ -11,5 +11,10 @@ Blah
 \author{
 \strong{Maintainer}: Henning Winker \email{Henning.Winker@fao.org}
 
+Authors:
+\itemize{
+  \item Henning Winker \email{Henning.Winker@fao.org}
+}
+
 }
 \keyword{internal}
